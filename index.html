@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日认知学习 · 归档</title>
+<style>
+  :root{
+    --bg:#f6f5f1;
+    --panel:#ffffff;
+    --ink:#1f2328;
+    --ink-soft:#4a5159;
+    --ink-faint:#8a9099;
+    --line:#e4e1d9;
+    --accent:#2f6f5e;
+    --accent-soft:#e6f0ec;
+    --tag:#eef1f4;
+    --tag-ink:#3b4652;
+    --shadow:0 1px 2px rgba(31,35,40,.04),0 8px 24px rgba(31,35,40,.06);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:40px 28px 80px;}
+  header.site{margin-bottom:28px;}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;}
+  h1.site{font-size:30px;margin:8px 0 6px;font-weight:700;}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:720px;}
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+    margin:24px 0 10px;padding:14px 16px;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+    position:sticky;top:12px;z-index:5;
+  }
+  .search{
+    flex:1 1 220px;display:flex;align-items:center;gap:8px;
+    background:#fbfbf9;border:1px solid var(--line);border-radius:9px;padding:8px 12px;
+  }
+  .search input{border:0;background:transparent;outline:none;width:100%;font-size:14px;color:var(--ink);}
+  .search svg{flex:none;opacity:.5;}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:13px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);
+    background:#fbfbf9;color:var(--tag-ink);cursor:pointer;user-select:none;transition:.15s;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--accent);}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .count{font-size:13px;color:var(--ink-faint);margin:4px 2px 18px;}
+  .timeline{position:relative;}
+  .day{margin:0 0 14px;}
+  .day-head{
+    display:flex;align-items:baseline;gap:12px;margin:26px 0 12px;
+  }
+  .day-date{font-size:15px;font-weight:700;color:var(--ink);}
+  .day-weekday{font-size:13px;color:var(--ink-faint);}
+  .day-line{flex:1;height:1px;background:var(--line);}
+  article.card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin:0 0 16px;box-shadow:var(--shadow);
+  }
+  .card-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px;}
+  .card h2{font-size:19px;margin:0;font-weight:700;flex:1 1 auto;min-width:200px;}
+  .tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap;}
+  .meta{font-size:12.5px;color:var(--ink-faint);margin-bottom:12px;}
+  .card h3{font-size:14px;margin:18px 0 8px;color:var(--ink-soft);font-weight:700;letter-spacing:.02em;}
+  .card p{margin:10px 0;color:var(--ink);font-size:15px;}
+  .points{margin:8px 0;padding-left:0;list-style:none;}
+  .points li{position:relative;padding-left:20px;margin:7px 0;color:var(--ink);font-size:15px;}
+  .points li::before{content:"";position:absolute;left:4px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .concepts{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px;}
+  .concept{font-size:12.5px;padding:4px 11px;border-radius:7px;background:var(--tag);color:var(--tag-ink);}
+  .refs{margin:6px 0;padding-left:0;list-style:none;}
+  .refs li{padding-left:18px;position:relative;margin:6px 0;font-size:13.5px;line-height:1.55;}
+  .refs li::before{content:"\2197";position:absolute;left:0;top:0;color:var(--accent);font-size:12px;}
+  .refs a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  .refs a:hover{text-decoration:underline;}
+  .quiz{background:#fbfbf9;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:14px;}
+  .quiz ol{margin:8px 0 0;padding-left:20px;}
+  .quiz li{margin:7px 0;font-size:14px;color:var(--ink-soft);}
+  .answer{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:14px;color:var(--ink-soft);}
+  .answer b{color:var(--accent);}
+  .empty{display:none;text-align:center;color:var(--ink-faint);padding:50px 0;font-size:15px;}
+  footer.site{margin-top:40px;color:var(--ink-faint);font-size:12.5px;text-align:center;}
+  @media (max-width:640px){
+    .wrap{padding:24px 16px 60px;}
+    .toolbar{position:static;}
+    h1.site{font-size:24px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="kicker">Daily Cognitive Learning</div>
+    <h1 class="site">每日认知学习 · 归档</h1>
+    <p class="sub">基于维果茨基「最近发展区」理论，每天在"踮脚够得着"的区域拓展一次认知边界。按分类或时间检索，持续积累的外部记忆体。</p>
+  </header>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="search" type="text" placeholder="搜索标题、概念、要点…">
+    </label>
+    <div class="filters" id="filters">
+      <span class="chip active" data-cat="all">全部</span>
+      <span class="chip" data-cat="认知科学/学习方法">认知科学/学习方法</span>
+      <span class="chip" data-cat="心理学与决策">心理学与决策</span>
+      <span class="chip" data-cat="科学与技术">科学与技术</span>
+      <span class="chip" data-cat="人文与跨学科">人文与跨学科</span>
+      <span class="chip" data-cat="其他">其他</span>
+    </div>
+  </div>
+  <div class="count" id="count"></div>
+
+  <div class="timeline" id="timeline">
+
+    <section class="day">
+      <div class="day-head">
+        <span class="day-date">2026-12-23</span>
+        <span class="day-weekday">周三</span>
+        <span class="day-line"></span>
+      </div>
+
+      <article class="card" data-cat="认知科学/学习方法" data-text="最近发展区 ZPD 脚手架 scaffolding 心流 课程学习 维果茨基 渐进超负荷 踮脚够得着">
+        <div class="card-top">
+          <h2>最近发展区：你一直在"刚好够得着"的地方成长</h2>
+          <span class="tag">认知科学/学习方法</span>
+        </div>
+        <div class="meta">2026-12-23 · 核心概念：ZPD / 脚手架</div>
+        <h3>核心要点</h3>
+        <ul class="points">
+          <li>维果茨基的「最近发展区（ZPD）」是"独立能做到"与"在引导下能做到"之间的区域，学习真正发生在这片"踮脚够得着"的地带。</li>
+          <li>"脚手架（scaffolding）"由 Wood、Bruner、Ross 于 1976 年提出，精髓在于<b>可拆卸</b>——帮太多反而学不会。</li>
+          <li>健身的"渐进超负荷"、游戏设计的"心流通道"、机器学习的"课程学习"本质上共享同一结构。</li>
+          <li>底层规律：成长发生在"有序递增的适度挑战"中。</li>
+        </ul>
+        <div class="concepts">
+          <span class="concept">最近发展区 ZPD</span>
+          <span class="concept">脚手架 scaffolding</span>
+          <span class="concept">心流通道</span>
+          <span class="concept">课程学习</span>
+          <span class="concept">渐进超负荷</span>
+        </div>
+        <h3>参考来源</h3>
+        <ul class="refs">
+          <li>Vygotsky, <i>Mind in Society</i>（1978，ZPD 经典出处）：<a href="https://www.hup.harvard.edu/books/9780674576292" target="_blank" rel="noopener">hup.harvard.edu</a></li>
+          <li>最近发展区综述（Simply Psychology）：<a href="https://www.simplypsychology.org/zone-of-proximal-development.html" target="_blank" rel="noopener">simplypsychology.org</a></li>
+          <li>Wood, Bruner &amp; Ross (1976) 脚手架原始论文：<a href="https://doi.org/10.1111/j.1469-7610.1976.tb00381.x" target="_blank" rel="noopener">doi.org/10.1111/j.1469-7610.1976.tb00381.x</a></li>
+          <li>Csikszentmihalyi《心流》与挑战-技能平衡：<a href="https://en.wikipedia.org/wiki/Flow_(psychology)" target="_blank" rel="noopener">en.wikipedia.org/wiki/Flow</a></li>
+          <li>Bengio et al. (2009) Curriculum Learning：<a href="https://dl.acm.org/doi/10.1145/1553374.1553380" target="_blank" rel="noopener">dl.acm.org/10.1145/1553374.1553380</a></li>
+        </ul>
+        <div class="quiz">
+          <h3 style="margin-top:0">检验问题</h3>
+          <ol>
+            <li>用 ZPD 三个区域划分，"自己想两小时没头绪、别人一句话点通"的题属于哪个区域？为什么？</li>
+            <li>"脚手架"区别于"直接给答案"的核心特征是什么？缺了它为何帮助反而阻碍学习？</li>
+            <li>渐进超负荷、心流通道、课程学习共享的底层规律，用一句话概括是什么？</li>
+          </ol>
+          <div class="answer"><b>我的回答：</b>"成长发生在'有序递增的适度挑战'中"这句被认可为整篇的承重墙。</div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="认知科学/学习方法" data-text="熟练度错觉 fluency illusion 合意困难 desirable difficulties Bjork 自测 流畅感 承重墙">
+        <div class="card-top">
+          <h2>熟练度错觉：用"流畅感"冒充"序"</h2>
+          <span class="tag">认知科学/学习方法</span>
+        </div>
+        <div class="meta">2026-12-23 · 延伸自"有序递增的适度挑战"</div>
+        <h3>核心要点</h3>
+        <ul class="points">
+          <li>"有序递增"里的"序"在认知学习中常是模糊的——可能原地打转，也可能偷偷跳级而不自知。</li>
+          <li>"熟练度错觉（fluency illusion）"：材料读起来顺、熟悉，就误以为已掌握，于是过早停止投入。</li>
+          <li>"熟悉"不等于"学会"，这是"有序递增"最常断裂的地方。</li>
+          <li>升级版表述：成长发生在"有序递增的适度挑战"中——最大的陷阱是用"流畅感"冒充"序"。</li>
+        </ul>
+        <div class="concepts">
+          <span class="concept">熟练度错觉</span>
+          <span class="concept">合意困难</span>
+          <span class="concept">Bjork</span>
+          <span class="concept">自测</span>
+        </div>
+        <h3>参考来源</h3>
+        <ul class="refs">
+          <li>Bjork 实验室 · 合意困难（desirable difficulties）研究：<a href="https://bjorklab.psych.ucla.edu/research/" target="_blank" rel="noopener">bjorklab.psych.ucla.edu/research</a></li>
+          <li>合意困难综述（Simply Psychology）：<a href="https://www.simplypsychology.org/desirable-difficulties.html" target="_blank" rel="noopener">simplypsychology.org/desirable-difficulties</a></li>
+        </ul>
+        <div class="quiz">
+          <h3 style="margin-top:0">检验问题</h3>
+          <ol>
+            <li>最近有没有"学起来很顺、感觉懂了，但独立做却卡住"的事？那大概率就是熟练度错觉。</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="card" data-cat="认知科学/学习方法" data-text="认知盲区 未知的未知 unknown unknowns Johari Window 乔哈里窗 Dunning Kruger 邓宁克鲁格 归因分层 元认知 外部推送">
+        <div class="card-top">
+          <h2>认知盲区：自测照不到的地方，才需要外部推送</h2>
+          <span class="tag">认知科学/学习方法</span>
+        </div>
+        <div class="meta">2026-12-23 · 对"卡住"做归因分层</div>
+        <h3>核心要点</h3>
+        <ul class="points">
+          <li>同样是"卡住"：熟练度错觉卡在<b>提取与应用</b>，认知盲区卡在<b>觉察本身</b>。</li>
+          <li>能说清"我差在哪"多半是熟练度错觉；连"卡在哪"都说不清，往往是盲区。</li>
+          <li>盲区对应"未知的未知（unknown unknowns）"，属 Johari Window 的一个象限，危险在于无法主动搜索。</li>
+          <li>元认知规则：能自测的用自测；自测照不到的地方，才需要外部推送来补——这正是每日学习任务的价值。</li>
+        </ul>
+        <div class="concepts">
+          <span class="concept">认知盲区</span>
+          <span class="concept">未知的未知</span>
+          <span class="concept">乔哈里窗</span>
+          <span class="concept">邓宁-克鲁格效应</span>
+          <span class="concept">元认知</span>
+        </div>
+        <h3>参考来源</h3>
+        <ul class="refs">
+          <li>Johari Window（自我认知 2×2 模型）：<a href="https://en.wikipedia.org/wiki/Johari_window" target="_blank" rel="noopener">en.wikipedia.org/wiki/Johari_window</a></li>
+          <li>"unknown unknowns" 概念梳理：<a href="https://en.wikipedia.org/wiki/There_are_unknown_unknowns" target="_blank" rel="noopener">en.wikipedia.org/wiki/There_are_unknown_unknowns</a></li>
+          <li>Dunning–Kruger 效应：<a href="https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect" target="_blank" rel="noopener">en.wikipedia.org/wiki/Dunning–Kruger_effect</a></li>
+        </ul>
+        <div class="quiz">
+          <h3 style="margin-top:0">检验问题</h3>
+          <ol>
+            <li>熟练度错觉和认知盲区，哪个能靠"合上书本、独立复现一遍"识别，哪个不行？为什么？</li>
+          </ol>
+          <div class="answer"><b>我的洞察：</b>"卡住"也可能是认知盲区而非熟练度错觉——这一步正是对"卡住"现象做归因分层。</div>
+        </div>
+      </article>
+
+    </section>
+
+  </div>
+
+  <div class="empty" id="empty">没有匹配的内容，换个关键词或分类试试。</div>
+
+  <footer class="site">每日 11:00 自动生成 · 看过后由你决定是否落入本归档 · 维果茨基「最近发展区」驱动</footer>
+</div>
+
+<script>
+  const chips = document.querySelectorAll('.chip');
+  const cards = Array.from(document.querySelectorAll('article.card'));
+  const days = Array.from(document.querySelectorAll('.day'));
+  const search = document.getElementById('search');
+  const countEl = document.getElementById('count');
+  const emptyEl = document.getElementById('empty');
+  let activeCat = 'all';
+
+  function apply(){
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card=>{
+      const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+      const hay = (card.dataset.text + ' ' + card.textContent).toLowerCase();
+      const textOk = !q || hay.includes(q);
+      const show = catOk && textOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    days.forEach(day=>{
+      const anyVisible = Array.from(day.querySelectorAll('article.card')).some(c=>c.style.display !== 'none');
+      day.style.display = anyVisible ? '' : 'none';
+    });
+    countEl.textContent = '共 ' + visible + ' 条记录';
+    emptyEl.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(chip=>chip.addEventListener('click',()=>{
+    chips.forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    activeCat = chip.dataset.cat;
+    apply();
+  }));
+  search.addEventListener('input', apply);
+  apply();
+</script>
+</body>
+</html>
