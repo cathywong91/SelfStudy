@@ -120,6 +120,62 @@
 
   <div class="timeline" id="timeline">
 
+    <section class="day" id="day-2026-12-30" style="scroll-margin-top:110px">
+      <div class="day-head">
+        <span class="day-date">2026-12-30</span>
+        <span class="day-weekday">周三</span>
+        <span class="day-line"></span>
+      </div>
+
+      <article class="card" data-cat="科学与技术" data-text="大模型 dreaming 睡眠 做梦 离线学习 offline replay 记忆巩固 generative replay latent imagination 世界模型 Dreamer 幻觉 持续学习">
+        <div class="card-top">
+          <h2>大模型的 dreaming：睡眠式巩固，不等于真的做梦</h2>
+          <span class="tag">科学与技术</span>
+        </div>
+        <div class="meta">2026-12-30 · 从睡眠与脑健康迁移到大模型的离线学习</div>
+        <div class="answer"><b>我的问题：</b>人脑睡眠中的记忆重放，是否对应现在大模型的 dreaming 机制？</div>
+        <h3>相似之处：在线经历，离线重放，更新下一轮行为</h3>
+        <ul class="points">
+          <li>人类可以把白天经历在睡眠中重新组织；大模型或智能体也可以把在线交互、任务轨迹或历史样本放到离线阶段重放。</li>
+          <li>“Dreamer”类世界模型先学习环境的内部模型，再在潜在空间中想象未来轨迹，用模拟结果训练行动策略。</li>
+          <li>近期研究开始把 language model 的离线递归、生成式回放和持续学习称为 sleep / dreaming，但这里的“梦”是算法流程的比喻。</li>
+        </ul>
+        <h3>最重要的区别：机制对应，不代表体验相同</h3>
+        <ul class="points">
+          <li>人类睡眠包含身体恢复、神经调节、昼夜节律和记忆巩固；大模型的“睡眠”通常是离线计算、样本重放、参数更新或外部记忆整理。</li>
+          <li>大模型 dreaming 可以是生成合成案例、反事实轨迹或未来模拟；它不等于模型拥有主观梦境或意识体验。</li>
+          <li>dreaming 也不等于幻觉：前者有训练、探索或评估目标；后者是缺乏可靠约束的错误生成。若错误样本未经筛选就被再次训练，还可能形成“错误记忆 → 错误生成 → 错误强化”的污染循环。</li>
+        </ul>
+        <h3>和四日认知闭环的对应</h3>
+        <p><b>选择</b>值得保留的交互经验 → <b>保存</b>到参数或外部记忆 → <b>预测</b>答案、行动或未来轨迹 → <b>比较</b>奖励、标准或环境结果 → <b>更新</b>策略、记忆和模型。dreaming 主要发生在“预测”阶段：模型在不直接面对真实环境时，主动生成可能的经验并练习。</p>
+        <h3>ZPD 迁移</h3>
+        <ul class="points">
+          <li>第一层：先分清“人类睡眠”“离线重放”“世界模型想象”“模型幻觉”不是同一个概念。</li>
+          <li>第二层：说明每个机制的输入、离线过程和更新对象。</li>
+          <li>第三层：判断一个系统是在利用合成经验学习，还是只是把未经验证的错误重复了一遍。</li>
+        </ul>
+        <div class="concepts">
+          <span class="concept">offline replay</span><span class="concept">memory consolidation</span><span class="concept">generative replay</span>
+          <span class="concept">latent imagination</span><span class="concept">world model</span><span class="concept">持续学习</span>
+        </div>
+        <h3>参考来源</h3>
+        <ul class="refs">
+          <li>Dreamer：在潜在世界模型中进行想象式强化学习：<a href="https://arxiv.org/abs/1912.01603" target="_blank" rel="noopener">arxiv.org/abs/1912.01603</a></li>
+          <li>Language Models Need Sleep：离线递归与“睡眠式”模型更新：<a href="https://arxiv.org/abs/2606.03979" target="_blank" rel="noopener">arxiv.org/abs/2606.03979</a></li>
+          <li>Wake-Sleep 式持续学习与生成回放：<a href="https://arxiv.org/abs/2508.21296" target="_blank" rel="noopener">arxiv.org/abs/2508.21296</a></li>
+        </ul>
+        <div class="quiz">
+          <h3 style="margin-top:0">检验问题</h3>
+          <ol>
+            <li>大模型 dreaming 与人类睡眠最核心的相似点是什么：在线学习后进行离线重放与更新，还是模型拥有主观梦境？</li>
+            <li>为什么“生成了内容”不等于“完成了有效 dreaming”？请指出一个必要的约束或评估环节。</li>
+            <li>如果模型把错误的合成样本直接用于再次训练，可能形成什么循环？</li>
+          </ol>
+          <div class="answer"><b>我的理解：</b>大模型的 dreaming 更像睡眠式离线重放、内部想象和持续学习；机制上可以类比人类睡眠，但不代表模型真的有人的睡眠体验或梦境。</div>
+        </div>
+      </article>
+    </section>
+
     <section class="day" id="day-2026-12-29" style="scroll-margin-top:110px">
       <div class="day-head">
         <span class="day-date">2026-12-29</span>
